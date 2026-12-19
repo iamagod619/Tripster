@@ -1,0 +1,30 @@
+:root{--ink:#0F1622;--panel:#172234;--line:#2A3850;--paper:#F3F0E8;--soft:#B9C4D3;--mint:#5EE0B0;--amber:#F2A65A;--red:#FF6B6B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--paper);font:16px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+.top{border-bottom:1px solid var(--line);padding:20px 0;margin-bottom:24px}
+.brand{font-weight:700;font-size:22px;display:flex;align-items:center;gap:10px}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint)}
+.tag{margin:6px 0 0;color:var(--soft)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:20px}
+h2{margin:0 0 6px;font-size:20px}
+.muted{color:var(--soft)}.small{font-size:13px}
+.row{display:flex;gap:10px;margin:14px 0}.wrap-row{flex-wrap:wrap;align-items:center}
+input,select,button{font:inherit;border-radius:10px;border:1px solid var(--line);background:var(--ink);color:var(--paper);padding:10px 12px}
+#addr{flex:1;min-width:0}
+#g-pct{width:80px}
+.inline{display:flex;align-items:center;gap:8px;color:var(--soft)}
+button{background:var(--mint);color:var(--ink);border-color:var(--mint);font-weight:600;cursor:pointer}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:12px 0}
+.kpi{background:var(--ink);border:1px solid var(--line);border-radius:12px;padding:14px}
+.label{display:block;color:var(--soft);font-size:13px}.val{font-size:26px;font-weight:700}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{color:var(--soft);font-weight:600}.num{text-align:right}
+.bad{color:var(--red)}.warn{color:var(--amber)}.ok{color:var(--mint)}
+.guards{list-style:none;padding:0;margin:0}
+.guards li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.guards li button{background:transparent;color:var(--soft);border-color:var(--line);padding:6px 10px}
+ol{padding-left:20px;color:var(--soft)}
+footer{padding:12px 16px 40px}

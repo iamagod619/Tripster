@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tripwire · Risk guards for Hyperliquid</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><span class="dot"></span> Tripwire</div>
+    <p class="tag">Risk guards for Hyperliquid positions. Live HyperCore data today, Elysium contracts next.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card" id="account">
+    <h2>Your positions</h2>
+    <p class="muted">Paste a Hyperliquid address to watch its perp positions. This is read-only: Tripwire never asks for keys and cannot trade from this page.</p>
+    <form id="addr-form" class="row">
+      <input id="addr" placeholder="0x… Hyperliquid address" autocomplete="off" spellcheck="false">
+      <button type="submit">Watch</button>
+    </form>
+    <p id="addr-msg" class="muted small"></p>
+    <div class="kpis" id="kpis" hidden>
+      <div class="kpi"><span class="label">Account value</span><span class="val" id="k-value">—</span></div>
+      <div class="kpi"><span class="label">Open positions</span><span class="val" id="k-count">—</span></div>
+      <div class="kpi"><span class="label">Closest to liquidation</span><span class="val" id="k-closest">—</span></div>
+    </div>
+    <div class="scroll"><table id="pos-table" hidden>
+      <thead><tr><th>Market</th><th>Side</th><th class="num">Size (USD)</th><th class="num">Entry</th><th class="num">Mark</th><th class="num">Liq price</th><th class="num">To liq</th><th>Guard</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </section>
+
+  <section class="card" id="guards">
+    <h2>Guards</h2>
+    <p class="muted">Set a rule per market. Today Tripwire alerts you in this tab when a rule trips. With Elysium contracts, the same rule will cut the position for you with a reduce-only order.</p>
+    <form id="guard-form" class="row wrap-row">
+      <select id="g-coin" aria-label="Market"></select>
+      <label class="inline">Trip when distance to liquidation is under
+        <input id="g-pct" type="number" min="1" max="90" step="0.5" value="8"> %</label>
+      <select id="g-action" aria-label="Action">
+        <option>Reduce 25%</option><option selected>Reduce 50%</option><option>Close all</option>
+      </select>
+      <button type="submit">Add guard</button>
+    </form>
+    <ul id="guard-list" class="guards"></ul>
+  </section>
+
+  <section class="card" id="markets">
+    <h2>Market depth from HyperCore</h2>
+    <p class="muted">Live from Hyperliquid. Depth is resting size within 0.5% of mid on each side. Slippage is what a $100k market order would pay, walked through the book.</p>
+    <div class="scroll"><table id="mkt-table">
+      <thead><tr><th>Market</th><th class="num">Mark</th><th class="num">Oracle</th><th class="num">Funding 1h</th><th class="num">Depth ±0.5%</th><th class="num">Slip $100k buy</th></tr></thead>
+      <tbody><tr><td colspan="6" class="muted">Loading…</td></tr></tbody>
+    </table></div>
+    <p class="muted small" id="mkt-time"></p>
+  </section>
+
+  <section class="card" id="how">
+    <h2>How Tripwire will run on Elysium</h2>
+    <ol>
+      <li>You approve Tripwire's agent on HyperCore. It can place and cancel orders, never withdraw.</li>
+      <li>A Tripwire contract on Elysium reads your position, mark price and book depth through the HyperCore market-data precompile, and rejects stale readings.</li>
+      <li>When a guard trips, it sends a reduce-only intent to ElysiumCoreWriter. A keeper places it on HyperCore and the fill comes back as a callback.</li>
+    </ol>
+  </section>
+</main>
+
+<footer class="wrap muted small">Tripwire is a hackathon prototype. Nothing here is trading advice.</footer>
+<script src="app.js"></script>
+</body>
+</html>
